@@ -1,0 +1,18 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:glowstone"
+    },
+    "title": {"translate": "advancements.axilvonadvancements.light.root.title"},
+    "description": {"translate": "advancements.axilvonadvancements.light.root.description"},
+    "background": "axilvonadvancements:textures/gui/advancements/backgrounds/light.png",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_horse_armor"
+    },
+    "title": {"translate": "advancements.axilvonadvancements.light.apocalypse_rider.title"},
+    "description": {"translate": "advancements.axilvonadvancements.light.apocalypse_rider.description"},
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "axilvonadvancements:light/root",
+  "criteria": {
+    "full_netherite_on_horse": {
+      "trigger": "axilvonadvancements:netherite_armor_horse",
+      "conditions": {}
+    }
+  }
+}

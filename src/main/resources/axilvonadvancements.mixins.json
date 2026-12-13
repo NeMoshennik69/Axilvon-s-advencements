@@ -1,0 +1,37 @@
+{
+  "required": true,
+  "package": "com.axilvon.advancements.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "axilvonadvancements.refmap.json",
+  "mixins": [
+    "PlayerMixin",
+    "CraftingMixin",
+    "BeaconMixin",
+    "EntityMixin",
+    "FishingMixin",
+    "BarterMixin",
+    "MapMixin",
+    "PigMixin",
+    "HorseMixin",
+    "PotionMixin",
+    "DimensionMixin",
+    "GuardianMixin"
+  ],
+  "client": [
+    "PlayerMixin",
+    "CraftingMixin",
+    "BeaconMixin",
+    "EntityMixin",
+    "FishingMixin",
+    "BarterMixin",
+    "MapMixin",
+    "PigMixin",
+    "HorseMixin",
+    "PotionMixin",
+    "DimensionMixin",
+    "GuardianMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

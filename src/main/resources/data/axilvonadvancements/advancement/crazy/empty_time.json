@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_chest",
+      "count": 64
+    },
+    "title": {"translate": "advancements.axilvonadvancements.crazy.empty_time.title"},
+    "description": {"translate": "advancements.axilvonadvancements.crazy.empty_time.description"},
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "axilvonadvancements:crazy/root",
+  "criteria": {
+    "craft_64_ender_chests": {
+      "trigger": "axilvonadvancements:ender_chest_craft",
+      "conditions": {
+        "required_count": 64
+      }
+    }
+  }
+}

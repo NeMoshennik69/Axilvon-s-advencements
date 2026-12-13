@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:beacon"
+    },
+    "title": {"translate": "advancements.axilvonadvancements.crazy.light_from_void.title"},
+    "description": {"translate": "advancements.axilvonadvancements.crazy.light_from_void.description"},
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "axilvonadvancements:crazy/root",
+  "criteria": {
+    "activate_4_beacons_bedrock": {
+      "trigger": "axilvonadvancements:beacon_activation",
+      "conditions": {
+        "required_beacons": 4,
+        "required_y": -64
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+﻿# Gradle
+.gradle/
+build/
+*.gradle.kts.d/
+
+# IDE
+.idea/
+*.iml
+*.iws
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

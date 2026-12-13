@@ -1,0 +1,18 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:bedrock"
+    },
+    "title": {"translate": "advancements.axilvonadvancements.crazy.root.title"},
+    "description": {"translate": "advancements.axilvonadvancements.crazy.root.description"},
+    "background": "axilvonadvancements:textures/gui/advancements/backgrounds/crazy.png",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

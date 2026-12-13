@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:obsidian"
+    },
+    "title": {"translate": "advancements.axilvonadvancements.light.monolith.title"},
+    "description": {"translate": "advancements.axilvonadvancements.light.monolith.description"},
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "axilvonadvancements:light/root",
+  "criteria": {
+    "2x2_column_bedrock_to_max": {
+      "trigger": "axilvonadvancements:monolith_built",
+      "conditions": {
+        "min_y": -64,
+        "max_y": 320,
+        "width": 2
+      }
+    }
+  }
+}

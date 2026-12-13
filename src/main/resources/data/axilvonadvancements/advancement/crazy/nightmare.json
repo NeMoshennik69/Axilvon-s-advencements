@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:prismarine_crystals"
+    },
+    "title": {"translate": "advancements.axilvonadvancements.crazy.nightmare.title"},
+    "description": {"translate": "advancements.axilvonadvancements.crazy.nightmare.description"},
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "axilvonadvancements:crazy/root",
+  "criteria": {
+    "5_elder_guardians": {
+      "trigger": "axilvonadvancements:guardian_encounter",
+      "conditions": {
+        "required_guardians": 5,
+        "required_seconds": 10,
+        "max_distance": 8.0
+      }
+    }
+  }
+}

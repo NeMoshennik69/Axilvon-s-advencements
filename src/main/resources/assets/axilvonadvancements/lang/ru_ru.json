@@ -1,0 +1,67 @@
+{
+  "advancements.axilvonadvancements.crazy.root.title": "Вкладка Crazy",
+  "advancements.axilvonadvancements.crazy.root.description": "Безумные испытания для самых упорных",
+  
+  "advancements.axilvonadvancements.crazy.mole.title": "Крот",
+  "advancements.axilvonadvancements.crazy.mole.description": "Находиться ниже Y15 на протяжении 100 майнкрафт-дней (не обязательно подряд)",
+  
+  "advancements.axilvonadvancements.crazy.empty_time.title": "Пустое время",
+  "advancements.axilvonadvancements.crazy.empty_time.description": "Скрафтить 64 эндэр-сундука за раз",
+  
+  "advancements.axilvonadvancements.crazy.light_from_void.title": "Свет из бездны",
+  "advancements.axilvonadvancements.crazy.light_from_void.description": "Активировать 4 плотно стоящих маяка на уровне бедрока",
+  
+  "advancements.axilvonadvancements.crazy.eternal_mole.title": "Вечный крот",
+  "advancements.axilvonadvancements.crazy.eternal_mole.description": "Провести суммарно 300 майнкрафт-дней ниже Y=0, ни разу не поднявшись выше Y=15",
+  
+  "advancements.axilvonadvancements.crazy.rainbow_psycho.title": "Радужный психопат",
+  "advancements.axilvonadvancements.crazy.rainbow_psycho.description": "Полностью забить весь инвентарь кожаными куртками, каждая строго разного цвета, включая надетую на тело и ту, что в левой руке",
+  
+  "advancements.axilvonadvancements.crazy.immortal.title": "Бессмертный",
+  "advancements.axilvonadvancements.crazy.immortal.description": "Получить урон от пустоты и вернуться на поверхность живым",
+  
+  "advancements.axilvonadvancements.crazy.levitating_martyr.title": "Левитирующий мученик",
+  "advancements.axilvonadvancements.crazy.levitating_martyr.description": "Получить суммарно 60 минут эффекта левитации от шалкеров (можно с перерывами)",
+  
+  "advancements.axilvonadvancements.crazy.aid.title": "Аид",
+  "advancements.axilvonadvancements.crazy.aid.description": "Не покидать Нижний мир на протяжении одной майнкрафт-недели подряд",
+  
+  "advancements.axilvonadvancements.crazy.bedrock_hermit.title": "Бедрок-отшельник",
+  "advancements.axilvonadvancements.crazy.bedrock_hermit.description": "Простоять суммарно 7 майнкрафт-дней, стоя строго на блоке бедрока",
+  
+  "advancements.axilvonadvancements.crazy.nightmare.title": "Страшный сон",
+  "advancements.axilvonadvancements.crazy.nightmare.description": "Столкнуться минимум с 5 хранителями на расстоянии не дальше 8 блоков, удерживать это расстояние 10 секунд и остаться живым",
+  
+  "advancements.axilvonadvancements.light.root.title": "Вкладка Light",
+  "advancements.axilvonadvancements.light.root.description": "Лёгкие и приятные достижения",
+  
+  "advancements.axilvonadvancements.light.alchemist.title": "Алхимик",
+  "advancements.axilvonadvancements.light.alchemist.description": "Иметь в инвентаре одно зелье, на которое одновременно наложено максимальное количество разных эффектов",
+  
+  "advancements.axilvonadvancements.light.music_archivist.title": "Музыкальный архивариус",
+  "advancements.axilvonadvancements.light.music_archivist.description": "Собрать все виды музыкальных пластинок одновременно в инвентаре",
+  
+  "advancements.axilvonadvancements.light.apocalypse_rider.title": "Всадник апокалипсиса",
+  "advancements.axilvonadvancements.light.apocalypse_rider.description": "Быть полностью экипированным в незеритовую броню и сидеть верхом на лошади, также полностью одетой в незеритовую броню",
+  
+  "advancements.axilvonadvancements.light.winged_pig.title": "Крылатая свинья",
+  "advancements.axilvonadvancements.light.winged_pig.description": "Поднять свинью на максимальную строительную высоту, не используя поводки и лодки",
+  
+  "advancements.axilvonadvancements.light.cartographer.title": "Картограф",
+  "advancements.axilvonadvancements.light.cartographer.description": "Создать карту максимального масштаба и полностью её заполнить",
+  
+  "advancements.axilvonadvancements.light.master_barterer.title": "Мастер бартера",
+  "advancements.axilvonadvancements.light.master_barterer.description": "Получить от пиглина все возможные предметы через бартер",
+  
+  "advancements.axilvonadvancements.light.monolith.title": "Монолит",
+  "advancements.axilvonadvancements.light.monolith.description": "Построить сплошной столб 2×2 из одного вида блоков от уровня бедрока (Y=-64) до максимальной высоты (Y=320)",
+  
+  "advancements.axilvonadvancements.light.where_is_paradise.title": "А где рай?",
+  "advancements.axilvonadvancements.light.where_is_paradise.description": "Построить рамку внешним контуром 4×5 и внутренним 2×3 из светокамня и поставить внутрь воду",
+  
+  "advancements.axilvonadvancements.light.dimension_traveler.title": "Путешественник по измерениям",
+  "advancements.axilvonadvancements.light.dimension_traveler.description": "Посетить Верхний мир, Нижний мир и Энд в течение 45 секунд",
+  
+  "advancements.axilvonadvancements.light.legendary_fisher.title": "Рыбак-легенда",
+  "advancements.axilvonadvancements.light.legendary_fisher.description": "Поймать на удочку все виды рыб и все виды сокровищ"
+}

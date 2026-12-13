@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:bedrock"
+    },
+    "title": {"translate": "advancements.axilvonadvancements.crazy.bedrock_hermit.title"},
+    "description": {"translate": "advancements.axilvonadvancements.crazy.bedrock_hermit.description"},
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "axilvonadvancements:crazy/root",
+  "criteria": {
+    "7_days_on_bedrock": {
+      "trigger": "axilvonadvancements:time_on_bedrock",
+      "conditions": {
+        "required_days": 7
+      }
+    }
+  }
+}

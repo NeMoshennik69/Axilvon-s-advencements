@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:totem_of_undying"
+    },
+    "title": {"translate": "advancements.axilvonadvancements.crazy.immortal.title"},
+    "description": {"translate": "advancements.axilvonadvancements.crazy.immortal.description"},
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "axilvonadvancements:crazy/root",
+  "criteria": {
+    "survive_void_damage": {
+      "trigger": "axilvonadvancements:void_damage_survival",
+      "conditions": {}
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:fishing_rod"
+    },
+    "title": {"translate": "advancements.axilvonadvancements.light.legendary_fisher.title"},
+    "description": {"translate": "advancements.axilvonadvancements.light.legendary_fisher.description"},
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "axilvonadvancements:light/root",
+  "criteria": {
+    "all_fish_and_treasure": {
+      "trigger": "axilvonadvancements:fishing_achievement",
+      "conditions": {
+        "required_fish": 4,
+        "required_treasure": 6
+      }
+    }
+  }
+}

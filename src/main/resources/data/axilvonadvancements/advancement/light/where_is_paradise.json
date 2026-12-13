@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:glowstone"
+    },
+    "title": {"translate": "advancements.axilvonadvancements.light.where_is_paradise.title"},
+    "description": {"translate": "advancements.axilvonadvancements.light.where_is_paradise.description"},
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "axilvonadvancements:light/root",
+  "criteria": {
+    "glowstone_frame_with_water": {
+      "trigger": "axilvonadvancements:paradise_frame",
+      "conditions": {}
+    }
+  }
+}

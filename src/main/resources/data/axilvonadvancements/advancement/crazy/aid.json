@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_ingot"
+    },
+    "title": {"translate": "advancements.axilvonadvancements.crazy.aid.title"},
+    "description": {"translate": "advancements.axilvonadvancements.crazy.aid.description"},
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "axilvonadvancements:crazy/root",
+  "criteria": {
+    "week_in_nether": {
+      "trigger": "axilvonadvancements:nether_time",
+      "conditions": {
+        "required_days": 7,
+        "continuous": true
+      }
+    }
+  }
+}

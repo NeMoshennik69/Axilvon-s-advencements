@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_shovel"
+    },
+    "title": {"translate": "advancements.axilvonadvancements.crazy.eternal_mole.title"},
+    "description": {"translate": "advancements.axilvonadvancements.crazy.eternal_mole.description"},
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "axilvonadvancements:crazy/root",
+  "criteria": {
+    "300_days_below_y0": {
+      "trigger": "axilvonadvancements:time_below_y0",
+      "conditions": {
+        "target_y": 0,
+        "required_days": 300,
+        "continuous": true
+      }
+    }
+  }
+}

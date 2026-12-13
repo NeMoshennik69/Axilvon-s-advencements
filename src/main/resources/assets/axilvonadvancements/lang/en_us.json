@@ -1,0 +1,67 @@
+{
+  "advancements.axilvonadvancements.crazy.root.title": "Crazy Tab",
+  "advancements.axilvonadvancements.crazy.root.description": "Insane challenges for the most persistent",
+  
+  "advancements.axilvonadvancements.crazy.mole.title": "Mole",
+  "advancements.axilvonadvancements.crazy.mole.description": "Stay below Y15 for 100 Minecraft days (not necessarily consecutive)",
+  
+  "advancements.axilvonadvancements.crazy.empty_time.title": "Empty Time",
+  "advancements.axilvonadvancements.crazy.empty_time.description": "Craft 64 ender chests at once",
+  
+  "advancements.axilvonadvancements.crazy.light_from_void.title": "Light from the Void",
+  "advancements.axilvonadvancements.crazy.light_from_void.description": "Activate 4 closely placed beacons at bedrock level",
+  
+  "advancements.axilvonadvancements.crazy.eternal_mole.title": "Eternal Mole",
+  "advancements.axilvonadvancements.crazy.eternal_mole.description": "Spend a total of 300 Minecraft days below Y=0 without ever rising above Y=15",
+  
+  "advancements.axilvonadvancements.crazy.rainbow_psycho.title": "Rainbow Psycho",
+  "advancements.axilvonadvancements.crazy.rainbow_psycho.description": "Fill entire inventory with leather tunics, each a different color, including worn and offhand",
+  
+  "advancements.axilvonadvancements.crazy.immortal.title": "Immortal",
+  "advancements.axilvonadvancements.crazy.immortal.description": "Take void damage and return to surface alive",
+  
+  "advancements.axilvonadvancements.crazy.levitating_martyr.title": "Levitating Martyr",
+  "advancements.axilvonadvancements.crazy.levitating_martyr.description": "Accumulate 60 minutes of levitation effect from shulkers (can be intermittent)",
+  
+  "advancements.axilvonadvancements.crazy.aid.title": "Aid",
+  "advancements.axilvonadvancements.crazy.aid.description": "Don't leave the Nether for one Minecraft week straight",
+  
+  "advancements.axilvonadvancements.crazy.bedrock_hermit.title": "Bedrock Hermit",
+  "advancements.axilvonadvancements.crazy.bedrock_hermit.description": "Stand on a bedrock block for a total of 7 Minecraft days",
+  
+  "advancements.axilvonadvancements.crazy.nightmare.title": "Nightmare",
+  "advancements.axilvonadvancements.crazy.nightmare.description": "Encounter at least 5 elder guardians within 8 blocks, maintain distance for 10 seconds and survive",
+  
+  "advancements.axilvonadvancements.light.root.title": "Light Tab",
+  "advancements.axilvonadvancements.light.root.description": "Light and pleasant achievements",
+  
+  "advancements.axilvonadvancements.light.alchemist.title": "Alchemist",
+  "advancements.axilvonadvancements.light.alchemist.description": "Have a potion with the maximum number of different effects applied simultaneously",
+  
+  "advancements.axilvonadvancements.light.music_archivist.title": "Music Archivist",
+  "advancements.axilvonadvancements.light.music_archivist.description": "Collect all music disc variants simultaneously in inventory",
+  
+  "advancements.axilvonadvancements.light.apocalypse_rider.title": "Apocalypse Rider",
+  "advancements.axilvonadvancements.light.apocalypse_rider.description": "Wear full netherite armor while riding a horse also wearing full netherite armor",
+  
+  "advancements.axilvonadvancements.light.winged_pig.title": "Winged Pig",
+  "advancements.axilvonadvancements.light.winged_pig.description": "Bring a pig to max build height without using leads or boats",
+  
+  "advancements.axilvonadvancements.light.cartographer.title": "Cartographer",
+  "advancements.axilvonadvancements.light.cartographer.description": "Create a max scale map and fully fill it",
+  
+  "advancements.axilvonadvancements.light.master_barterer.title": "Master Barterer",
+  "advancements.axilvonadvancements.light.master_barterer.description": "Obtain all possible items from piglin bartering",
+  
+  "advancements.axilvonadvancements.light.monolith.title": "Monolith",
+  "advancements.axilvonadvancements.light.monolith.description": "Build a solid 2x2 column of one block type from bedrock (Y=-64) to max height (Y=320)",
+  
+  "advancements.axilvonadvancements.light.where_is_paradise.title": "Where is Paradise?",
+  "advancements.axilvonadvancements.light.where_is_paradise.description": "Build a glowstone frame with 4x5 outer and 2x3 inner dimensions, place water inside",
+  
+  "advancements.axilvonadvancements.light.dimension_traveler.title": "Dimension Traveler",
+  "advancements.axilvonadvancements.light.dimension_traveler.description": "Visit Overworld, Nether and End within 45 seconds",
+  
+  "advancements.axilvonadvancements.light.legendary_fisher.title": "Legendary Fisher",
+  "advancements.axilvonadvancements.light.legendary_fisher.description": "Catch all fish types and all treasure types with a fishing rod"
+}

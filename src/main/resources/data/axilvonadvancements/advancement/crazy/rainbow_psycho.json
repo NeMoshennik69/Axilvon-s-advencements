@@ -1,0 +1,25 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:leather_chestplate",
+      "components": {
+        "minecraft:dyed_color": 16711680
+      }
+    },
+    "title": {"translate": "advancements.axilvonadvancements.crazy.rainbow_psycho.title"},
+    "description": {"translate": "advancements.axilvonadvancements.crazy.rainbow_psycho.description"},
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "axilvonadvancements:crazy/root",
+  "criteria": {
+    "full_inventory_colored_leather": {
+      "trigger": "axilvonadvancements:leather_armor_inventory",
+      "conditions": {
+        "required_colors": 16
+      }
+    }
+  }
+}

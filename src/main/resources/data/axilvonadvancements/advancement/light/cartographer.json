@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:filled_map",
+      "components": {
+        "minecraft:map_id": 0,
+        "minecraft:map_color": 16777215
+      }
+    },
+    "title": {"translate": "advancements.axilvonadvancements.light.cartographer.title"},
+    "description": {"translate": "advancements.axilvonadvancements.light.cartographer.description"},
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "axilvonadvancements:light/root",
+  "criteria": {
+    "max_map_filled": {
+      "trigger": "axilvonadvancements:map_filled",
+      "conditions": {
+        "required_scale": 4
+      }
+    }
+  }
+}

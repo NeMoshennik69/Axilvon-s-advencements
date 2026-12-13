@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "axilvonadvancements",
+  "version": "${version}",
+  "name": "Axilvon's Advancements",
+  "description": "Adds two custom advancement tabs: Crazy and Light with unique challenges",
+  "authors": ["Axilvon"],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/axilvonadvancements/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.axilvon.advancements.AxilvonAdvancementsClient"
+    ]
+  },
+  "mixins": [
+    "axilvonadvancements.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "26.4",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:gold_ingot"
+    },
+    "title": {"translate": "advancements.axilvonadvancements.light.master_barterer.title"},
+    "description": {"translate": "advancements.axilvonadvancements.light.master_barterer.description"},
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "axilvonadvancements:light/root",
+  "criteria": {
+    "all_barter_items": {
+      "trigger": "axilvonadvancements:barter_items",
+      "conditions": {
+        "required_items": 30
+      }
+    }
+  }
+}
