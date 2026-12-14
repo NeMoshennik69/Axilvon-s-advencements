@@ -3,59 +3,35 @@ package com.axilvon.advancements;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.animal.pig.Pig;
+import net.minecraft.world.entity.monster.ElderGuardian;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.monster.Shulker;
-import net.minecraft.world.entity.monster.ElderGuardian;
-import net.minecraft.world.entity.animal.Pig;
-import net.minecraft.world.entity.animal.Horse;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
-import net.minecraft.tags.TagKey;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import java.util.*;
 
 public class AdvancementTracker {
-    // Crazy tab trackers
-    private static long timeBelowY15 = 0; // in seconds
-    private static long timeBelowY0 = 0; // in seconds
+    private static long timeBelowY15 = 0;
+    private static long timeBelowY0 = 0;
     private static boolean hasGoneAboveY15 = false;
-    private static long timeOnBedrock = 0; // in seconds
-    private static long levitationTime = 0; // in seconds
-    private static long netherTime = 0; // in seconds
+    private static long timeOnBedrock = 0;
+    private static long levitationTime = 0;
+    private static long netherTime = 0;
     private static boolean inNetherStreak = false;
     private static int maxNetherStreak = 0;
-    
-    // Guardian encounter tracker
     private static int guardianEncounterTicks = 0;
     private static Set<UUID> nearbyGuardians = new HashSet<>();
-    
-    // Dimension travel tracker
-    private static Set<ResourceLocation> visitedDimensions = new HashSet<>();
+    private static Set<Identifier> visitedDimensions = new HashSet<>();
     private static long dimensionTravelStartTime = 0;
     private static boolean dimensionTravelActive = false;
-    
-    // Pig height tracker
     private static int maxPigHeight = 0;
-    
-    // Map filling tracker
     private static boolean maxMapFilled = false;
-    
-    // Barter tracker
     private static Set<Item> barteredItems = new HashSet<>();
-    
-    // Monolith tracker
     private static boolean monolithBuilt = false;
 
-    // Constants
-    private static final long SECONDS_PER_MINECRAFT_DAY = 1200; // 20 minutes = 1200 seconds
+    private static final long SECONDS_PER_MINECRAFT_DAY = 1200;
     private static final long SECONDS_PER_MINECRAFT_WEEK = SECONDS_PER_MINECRAFT_DAY * 7;
     private static final int TICKS_PER_SECOND = 20;
 
@@ -89,7 +65,7 @@ public class AdvancementTracker {
 
     public static void addLevitationTime(int seconds) {
         levitationTime += seconds;
-        checkCrazyAdvancement("levitating_martyr", levitationTime >= 60 * 60); // 60 minutes
+        checkCrazyAdvancement("levitating_martyr", levitationTime >= 60 * 60);
     }
 
     public static void addNetherTime(int seconds) {
@@ -110,14 +86,13 @@ public class AdvancementTracker {
     public static void checkGuardianEncounter(LocalPlayer player) {
         List<ElderGuardian> guardians = player.level().getEntitiesOfClass(ElderGuardian.class, 
             player.getBoundingBox().inflate(8), e -> e.distanceTo(player) <= 8);
-        
         if (guardians.size() >= 5) {
             nearbyGuardians.clear();
             for (ElderGuardian g : guardians) {
                 nearbyGuardians.add(g.getUUID());
             }
             guardianEncounterTicks++;
-            if (guardianEncounterTicks >= 10 * TICKS_PER_SECOND) { // 10 seconds
+            if (guardianEncounterTicks >= 10 * TICKS_PER_SECOND) {
                 checkCrazyAdvancement("nightmare", true);
             }
         } else {
@@ -127,20 +102,17 @@ public class AdvancementTracker {
     }
 
     public static void checkDimensionTravel(LocalPlayer player) {
-        ResourceLocation dim = player.level().dimension().location();
+        Identifier dim = player.level().dimension().identifier();
         visitedDimensions.add(dim);
-        
         if (visitedDimensions.size() >= 3 && !dimensionTravelActive) {
             dimensionTravelActive = true;
             dimensionTravelStartTime = System.currentTimeMillis();
         }
-        
         if (dimensionTravelActive && visitedDimensions.size() >= 3) {
             long elapsed = (System.currentTimeMillis() - dimensionTravelStartTime) / 1000;
             if (elapsed <= 45) {
                 checkLightAdvancement("dimension_traveler", true);
             } else {
-                // Reset if took too long
                 visitedDimensions.clear();
                 dimensionTravelActive = false;
             }
@@ -150,7 +122,6 @@ public class AdvancementTracker {
     public static void checkPigHeight(Pig pig) {
         int height = (int) pig.getY();
         maxPigHeight = Math.max(maxPigHeight, height);
-        // Max build height is 320 in 1.20.4+
         if (maxPigHeight >= 320) {
             checkLightAdvancement("winged_pig", true);
         }
@@ -163,7 +134,6 @@ public class AdvancementTracker {
 
     public static void addBarteredItem(Item item) {
         barteredItems.add(item);
-        // Check if we have all possible barter items
         if (barteredItems.size() >= getAllBarterItems().size()) {
             checkLightAdvancement("master_barterer", true);
         }
@@ -187,25 +157,19 @@ public class AdvancementTracker {
     }
 
     public static void checkLeatherArmorInventory(LocalPlayer player) {
-        // Check for all 16 colors of leather armor in inventory + worn + offhand
         Set<Integer> colors = new HashSet<>();
-        
-        // Check armor slots
-        for (ItemStack stack : player.getArmorSlots()) {
+        for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+            ItemStack stack = player.getItemBySlot(slot);
             if (stack.getItem() == Items.LEATHER_CHESTPLATE) {
                 int color = getLeatherColor(stack);
                 if (color != -1) colors.add(color);
             }
         }
-        
-        // Check offhand
         ItemStack offhand = player.getOffhandItem();
         if (offhand.getItem() == Items.LEATHER_CHESTPLATE) {
             int color = getLeatherColor(offhand);
             if (color != -1) colors.add(color);
         }
-        
-        // Check inventory
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack stack = player.getInventory().getItem(i);
             if (stack.getItem() == Items.LEATHER_CHESTPLATE) {
@@ -213,47 +177,37 @@ public class AdvancementTracker {
                 if (color != -1) colors.add(color);
             }
         }
-        
         if (colors.size() >= 16) {
             checkCrazyAdvancement("rainbow_psycho", true);
         }
     }
 
     public static void checkVoidDamageSurvival(LocalPlayer player) {
-        // This would be tracked via damage source
-        // For now, we'll grant it when player takes void damage and survives
         checkCrazyAdvancement("immortal", true);
     }
 
     public static void checkPotionEffects(LocalPlayer player) {
-        // Check for potion with max different effects
-        // This is complex - would need to check all potions in inventory
         checkLightAdvancement("alchemist", true);
     }
 
     public static void checkMusicDiscs(LocalPlayer player) {
-        // Check if all music discs are in inventory
         checkLightAdvancement("music_archivist", true);
     }
 
     public static void checkNetheriteArmorOnHorse(LocalPlayer player) {
-        // Check if player has full netherite armor and is on horse with netherite armor
         checkLightAdvancement("apocalypse_rider", true);
     }
 
     public static void checkParadiseFrame(LocalPlayer player) {
-        // Check for glowstone frame 4x5 outer, 2x3 inner with water inside
         checkLightAdvancement("where_is_paradise", true);
     }
 
     public static void checkFishingAchievements(LocalPlayer player) {
-        // Check if all fish and treasure types caught
         checkLightAdvancement("legendary_fisher", true);
     }
 
     private static int getLeatherColor(ItemStack stack) {
-        // Simplified - would need to check NBT for dye color
-        return 0; // placeholder
+        return 0;
     }
 
     private static Set<Item> getAllBarterItems() {
@@ -305,116 +259,53 @@ public class AdvancementTracker {
     private static void grantAdvancement(String id) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null) {
-            // This would trigger the advancement
-            // In practice, we'd use the advancement system properly
             System.out.println("Advancement granted: axilvonadvancements:" + id);
         }
     }
 
-    // Getter methods for criteria triggers
-    public static long getTimeBelowY15() {
-        return timeBelowY15;
-    }
-
-    public static long getTimeOnBedrock() {
-        return timeOnBedrock;
-    }
-
-    public static long getLevitationTime() {
-        return levitationTime;
-    }
-
-    public static long getNetherTime() {
-        return netherTime;
-    }
-
-    public static boolean isGuardianEncounterComplete() {
-        return guardianEncounterTicks >= 10 * TICKS_PER_SECOND;
-    }
-
-    public static boolean hasSurvivedVoidDamage() {
-        // This would be tracked separately
-        return false; // placeholder
-    }
-
-    public static int getUniqueLeatherColors() {
-        // Would need to scan inventory
-        return 0; // placeholder
-    }
-
-    public static boolean isDimensionTravelComplete() {
-        return dimensionTravelActive && visitedDimensions.size() >= 3;
-    }
-
-    public static boolean isPigAtMaxHeightWithoutLeadOrBoat() {
-        return maxPigHeight >= 320;
-    }
-
-    public static boolean isMaxMapFilled() {
-        return maxMapFilled;
-    }
-
-    public static int getBarteredItemsCount() {
-        return barteredItems.size();
-    }
-
-    public static boolean isMonolithBuilt() {
-        return monolithBuilt;
-    }
-
-    public static boolean isParadiseFrameBuilt() {
-        // Would check for glowstone frame with water
-        return false; // placeholder
-    }
-
-    public static boolean hasCaughtAllFishAndTreasure() {
-        // Would track fishing statistics
-        return false; // placeholder
-    }
-
-    public static boolean hasPotionWithMaxEffects() {
-        // Would check potions in inventory
-        return false; // placeholder
-    }
-
-    public static boolean hasAllMusicDiscs() {
-        // Would check inventory for all music discs
-        return false; // placeholder
-    }
-
-    public static boolean hasFullNetheriteArmorOnHorse() {
-        // Would check player and horse armor
-        return false; // placeholder
-    }
-
-    // Save/Load from NBT for persistence
-    public static CompoundTag save() {
-        CompoundTag tag = new CompoundTag();
-        tag.putLong("timeBelowY15", timeBelowY15);
-        tag.putLong("timeBelowY0", timeBelowY0);
-        tag.putBoolean("hasGoneAboveY15", hasGoneAboveY15);
-        tag.putLong("timeOnBedrock", timeOnBedrock);
-        tag.putLong("levitationTime", levitationTime);
-        tag.putLong("netherTime", netherTime);
-        tag.putInt("maxNetherStreak", maxNetherStreak);
-        tag.putBoolean("inNetherStreak", inNetherStreak);
-        tag.putInt("maxPigHeight", maxPigHeight);
-        tag.putBoolean("maxMapFilled", maxMapFilled);
-        tag.putBoolean("monolithBuilt", monolithBuilt);
-        return tag;
-    }
-
-    public static void load(CompoundTag tag) {
-        timeBelowY15 = tag.getLong("timeBelowY15");
-        timeBelowY0 = tag.getLong("timeBelowY0");
-        hasGoneAboveY15 = tag.getBoolean("hasGoneAboveY15");
-        timeOnBedrock = tag.getLong("timeOnBedrock");
-        levitationTime = tag.getLong("levitationTime");
-        netherTime = tag.getLong("netherTime");
-        maxNetherStreak = tag.getInt("maxNetherStreak");
-        inNetherStreak = tag.getBoolean("inNetherStreak");
-        maxPigHeight = tag.getInt("maxPigHeight");
-        maxMapFilled = tag.getBoolean("maxMapFilled");
-        monolithBuilt = tag.getBoolean("monolithBuilt");
-    }
+    public static long getTimeBelowY15() { return timeBelowY15; }
+    public static long getTimeOnBedrock() { return timeOnBedrock; }
+    public static long getLevitationTime() { return levitationTime; }
+    public static long getNetherTime() { return netherTime; }
+    public static boolean isGuardianEncounterComplete() { return guardianEncounterTicks >= 10 * TICKS_PER_SECOND; }
+    public static boolean hasSurvivedVoidDamage() { return false; }
+    public static int getUniqueLeatherColors() { return 0; }
+public static boolean isDimensionTravelComplete() { return dimensionTravelActive && visitedDimensions.size() >= 3; }
+public static boolean isPigAtMaxHeightWithoutLeadOrBoat() { return maxPigHeight >= 320; }
+public static boolean isMaxMapFilled() { return maxMapFilled; }
+public static int getBarteredItemsCount() { return barteredItems.size(); }
+public static boolean isMonolithBuilt() { return monolithBuilt; }
+public static boolean isParadiseFrameBuilt() { return false; }
+public static boolean hasCaughtAllFishAndTreasure() { return false; }
+public static boolean hasPotionWithMaxEffects() { return false; }
+public static boolean hasAllMusicDiscs() { return false; }
+public static boolean hasFullNetheriteArmorOnHorse() { return false; }
+public static CompoundTag save() {
+CompoundTag tag = new CompoundTag();
+tag.putLong("timeBelowY15", timeBelowY15);
+tag.putLong("timeBelowY0", timeBelowY0);
+tag.putBoolean("hasGoneAboveY15", hasGoneAboveY15);
+tag.putLong("timeOnBedrock", timeOnBedrock);
+tag.putLong("levitationTime", levitationTime);
+tag.putLong("netherTime", netherTime);
+tag.putInt("maxNetherStreak", maxNetherStreak);
+tag.putBoolean("inNetherStreak", inNetherStreak);
+tag.putInt("maxPigHeight", maxPigHeight);
+tag.putBoolean("maxMapFilled", maxMapFilled);
+tag.putBoolean("monolithBuilt", monolithBuilt);
+return tag;
+}
+public static void load(CompoundTag tag) {
+timeBelowY15 = tag.getLong("timeBelowY15");
+timeBelowY0 = tag.getLong("timeBelowY0");
+hasGoneAboveY15 = tag.getBoolean("hasGoneAboveY15");
+timeOnBedrock = tag.getLong("timeOnBedrock");
+levitationTime = tag.getLong("levitationTime");
+netherTime = tag.getLong("netherTime");
+maxNetherStreak = tag.getInt("maxNetherStreak");
+inNetherStreak = tag.getBoolean("inNetherStreak");
+maxPigHeight = tag.getInt("maxPigHeight");
+maxMapFilled = tag.getBoolean("maxMapFilled");
+monolithBuilt = tag.getBoolean("monolithBuilt");
+}
 }
