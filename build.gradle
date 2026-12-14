@@ -1,8 +1,7 @@
 plugins {
-    id 'fabric-loom' version '1.6-SNAPSHOT' apply false
+    id 'fabric-loom' version '1.19-SNAPSHOT'
+    id 'maven-publish'
 }
-
-
 
 version = rootProject.mod_version
 group = 'com.axilvon.advancements'
@@ -14,13 +13,10 @@ repositories {
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-    include "net.fabricmc:fabric-loader:${project.loader_version}"
-
-    modImplementation "org.apache.commons:commons-lang3:3.14.0"
+    implementation "org.apache.commons:commons-lang3:3.14.0"
 }
 
 processResources {
@@ -31,17 +27,14 @@ processResources {
 }
 
 java {
-    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
     withSourcesJar()
 }
 
-tasks.named('jar') {
-    archiveClassifier.set('mod')
-    from(sourceSets.main.resources) {
-        exclude 'META-INF/*.toml'
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.base.archivesName.get()}" }
     }
-}
-
-tasks.named('rebuildRunConfig') {
-    dependsOn 'processRunConfig'
 }
