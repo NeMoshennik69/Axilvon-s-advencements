@@ -2,9 +2,7 @@ plugins {
     id 'fabric-loom' version '1.6-SNAPSHOT' apply false
 }
 
-plugins {
-    id 'fabric-loom' version '1.6-SNAPSHOT'
-}
+
 
 version = rootProject.mod_version
 group = 'com.axilvon.advancements'
